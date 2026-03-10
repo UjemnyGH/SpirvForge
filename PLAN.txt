@@ -1,0 +1,62 @@
+#version 460 core // preprocessor - version 460 core, set def _VERSION to 460
+
+layout(location = 0) in vec3 inPosition; // lexer - key_layout, pun, key_loc, op, lit, key_in, key_vec3, id, pun
+layout(location = 1) in vec3 inNormal;
+layout(location = 2) in vec2 inUV;
+layout(location = 3) in vec3 inTangent;
+
+layout(location = 0) out vec3 fragPos;
+layout(location = 1) out vec3 fragNormal;
+layout(location = 2) out vec2 fragUV;
+layout(location = 3) out vec3 fragTangent;
+layout(location = 4) out vec3 fragBitangent;
+
+struct someStruct {
+  vec3 v1;
+  vec2 v2;
+  mat4 m1; 
+} some;
+
+struct someStruct2 {
+  float f;
+  vec2 v22;
+  mat4 m12;
+};
+
+someStruct2 thisisStrct;
+vec3 v2;
+vec2 v23 = vec2(1.0, 1.0);
+pow(call, call); // token - key_builtin_pow, pun, id, pun, id, pun, pun
+x = y + z;
+
+layout(set = 0, binding = 0) uniform pvt { 
+  mat4 model;
+  mat4 view;
+  mat4 proj;
+};
+
+void main() {
+  vec4 worldPos = model * vec4(inPosition, 1.0);
+  fragPos = worldPos.xyz;
+
+  mat3 normalMatrix = transpose(inverse(mat3(model)));
+  fragNormal = normalize(normalMatrix * inNormal);
+  fragTangent = normalize(normalMatrix * inTangent);
+  fragBitangent = cross(fragNormal, fragTangent);
+
+  fragUV = inUV;
+
+  gl_Position = proj * view * worldPos;
+}
+
+The keys to that projects are: 
+determinism
+reversability
+speed
+ease of usage
+modular design
+strong debugging
+same input = same output
+low CPU overhang
+check only when desired and enabled
+control over every stage
